@@ -1,54 +1,27 @@
 ---
 layout: default
 title: 首页
-description: 欢迎来到我的博客
 ---
-
-<div class="home-page">
-  <aside class="home-panel">
-    <div class="home-avatar">
-      <img src="/avatar.jpeg" alt="{{ site.title }}" />
-    </div>
-    <p class="home-panel-role">个人博客 · 技术 · 生活</p>
-    <h1 class="home-name">{{ site.title }}</h1>
-    <p class="home-tagline">{{ site.description }}</p>
-
-    <div class="home-panel-summary">
-      <p>这里是 Ke 的个人空间，记录技术探索、开源实践与学习笔记。</p>
-      <p>擅长：Jekyll、前端、知识管理与现代写作。</p>
-    </div>
-
-    <div class="home-links">
-      <a href="/about/">关于我</a>
-      <a href="/archive/">全部归档</a>
-      <a href="/tags/">标签</a>
-    </div>
-  </aside>
-
-  <main class="home-content">
-    <section class="home-post-list">
-      <h2>最近更新</h2>
-      {% for post in paginator.posts %}
-      <article class="home-post-card">
-        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-        <div class="home-post-meta">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
-        </div>
-      </article>
-      {% endfor %}
-    </section>
-
-    <div class="pagination">
-      {% if paginator.next_page %}
-        <a class="pagination-item older" href="{{ paginator.next_page_path | relative_url }}">Older</a>
-      {% else %}
-        <span class="pagination-item older">Older</span>
-      {% endif %}
-      {% if paginator.previous_page %}
-        <a class="pagination-item newer" href="{{ paginator.previous_page_path | prepend: relative_url }}">Newer</a>
-      {% else %}
-        <span class="pagination-item newer">Newer</span>
-      {% endif %}
-    </div>
-  </main>
+{% if paginator.page == 1 %}
+<section class="intro">
+  <div>
+    <h1>你好，我是 <em>Ke</em>。</h1>
+    <p>我喜欢把好奇的东西拆开来，自己再搭一遍。<br>从零写一个 GPT，也给一次系统调用计时。</p>
+    <p>这里放着我的技术笔记、实验和生活随想。</p>
+    <nav><a href="/about/">关于我 ↗</a><a href="/recent_work/">学习手记 ↗</a></nav>
+  </div>
+  <button class="record" aria-controls="music" aria-pressed="false">
+    <img src="/assets/ke.webp" width="940" height="627" alt="戴着橙色耳机的白猫在拨弄黑胶唱片">
+    <span>▶　播放《{{ site.track_title }}》</span>
+  </button>
+</section>
+{% endif %}
+<div class="section">
+  <h2>{% if paginator.page == 1 %}最近写的{% else %}往期文章{% endif %}</h2>
+  <a href="/archive/">全部文章 →</a>
 </div>
+{% include list.html posts=paginator.posts %}
+<nav class="pages">
+  {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path }}">← 更新</a>{% endif %}
+  {% if paginator.next_page %}<a href="{{ paginator.next_page_path }}">更早 →</a>{% endif %}
+</nav>

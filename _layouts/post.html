@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="markdown-body">
+  <time>{{ page.date | date: "%Y.%m.%d" }}</time>
+  {% for tag in page.tags %}<a href="/tags/#{{ tag | escape }}">{{ tag | escape }}</a>{% endfor %}
+  <h1>{{ page.title | escape }}</h1>
+  <details id="toc" hidden><summary>文章目录</summary></details>
+  <div id="body">{{ content }}</div>
+  <small><a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="license">CC BY 4.0</a>（除特别声明或转载文章外）</small>
+</article>
+{% include related.html %}
+<dialog><img alt=""></dialog>
+{% if content contains '$' or content contains '\(' or content contains '\[' %}
+{% assign katex = 'https://cdn.jsdelivr.net/npm/katex@0.16.27/dist' %}
+<link rel="stylesheet" href="{{ katex }}/katex.min.css">
+<script defer src="{{ katex }}/katex.min.js"></script>
+<script defer src="{{ katex }}/contrib/auto-render.min.js" onload="if(document.querySelector('#body')) renderMathInElement(document.querySelector('#body'), {delimiters:[
+  {left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},
+  {left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}
+]})"></script>
+{% endif %}

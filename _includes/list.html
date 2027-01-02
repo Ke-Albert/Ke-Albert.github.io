@@ -1,0 +1,7 @@
+{% for post in include.posts %}
+<a class="entry" href="{{ post.url }}">
+  <time>{{ post.date | date: "%Y.%m.%d" }}</time>
+  <strong>{{ post.title | escape }}</strong>
+  <small>{{ post.tags | join: " · " }}</small>
+</a>
+{% endfor %}

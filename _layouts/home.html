@@ -1,0 +1,12 @@
+---
+layout: page
+---
+{% assign src = page.jekyll-theme-WuK.home.append_to_section_tag.first.value %}
+<a href="{{ src }}">查看原文 ↗</a>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.min.css">
+<div class="reveal" style="height:65vh">
+  <div class="slides"><section data-markdown="{{ src }}" data-separator="&lt;!-- .slide --&gt;" data-separator-vertical="&lt;!-- .slide vertical=true --&gt;"></section></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/markdown/markdown.min.js"></script>
+<script>if (window.Reveal && window.RevealMarkdown) Reveal.initialize({embedded:true,plugins:[RevealMarkdown]})</script>

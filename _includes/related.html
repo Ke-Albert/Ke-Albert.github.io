@@ -1,0 +1,30 @@
+{% assign body = content | split: '<!-- obsidian-backlinks:start -->' | first %}
+{% assign links = body | replace: "href='", 'href="' | split: 'href="' %}
+{% assign paths = '' | split: ',' %}
+{% for link in links offset:1 %}
+  {% assign path = link | split: '"' | first | split: "'" | first | split: '#' | first | split: '?' | first | remove_first: site.url | append: '/' | replace: '//', '/' %}
+  {% unless path == page.url or paths contains path %}
+    {% assign paths = paths | push: path %}
+  {% endunless %}
+{% endfor %}
+{% assign refs = site.posts | where_exp: 'post', 'paths contains post.url' %}
+{% if refs.size > 0 %}
+<section id="related" aria-labelledby="related-title">
+  <div class="graph" role="group" aria-label="中心为本文，外围为直接引用的文章">
+    {% assign nodes = refs | unshift: page %}
+    {% for node in nodes %}
+    <button type="button" aria-label="{% if forloop.first %}本文 · {% endif %}{{ node.title | escape }}"
+      aria-pressed="{% if forloop.index == 2 %}true{% else %}false{% endif %}"
+      data-tag="{{ node.tags | first | default: '笔记' | escape }}" data-date="{{ node.date | date: '%Y.%m.%d' }}"
+      data-url="{{ node.url }}" data-title="{{ node.title | escape }}"></button>
+    {% endfor %}
+  </div>
+  <h2 id="related-title">相关文章</h2>
+  <a class="preview" aria-live="polite" href="{{ refs.first.url }}">
+    <small>{{ refs.first.tags | first | default: '笔记' }}</small>
+    <time>{{ refs.first.date | date: '%Y.%m.%d' }}</time>
+    <strong>{{ refs.first.title | escape }}</strong>
+  </a>
+  <a class="read" href="{{ refs.first.url }}">阅读全文 →</a>
+</section>
+{% endif %}

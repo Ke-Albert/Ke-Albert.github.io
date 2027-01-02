@@ -1,103 +1,37 @@
----
-layout: compress
----
-
-<!DOCTYPE html>
-<html lang="{{ page.jekyll-theme-WuK.default.html_lang }}">
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <title>
-    {% assign home_url = site.baseurl | append: '/' %}
-    {% if page.url == home_url %}
-    {{ site.title }} &middot; {{ site.description }}
-    {% else %}
-    {{ page.title }} &middot; {{ site.title }}
-    {% endif %}
-  </title>
-  {% if site.plugins contains 'jekyll-seo-tag' %}
-  {% seo title=false %}
-  {% endif %}
-  {% for node in page.jekyll-theme-WuK.default.append_to_head %}{{ node }}{% endfor %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="stylesheet" href="/assets/css/post-style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.theme || '' } catch {}</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.12/dist/turbo.es2017-umd.js"></script>
+  <script defer src="/assets/js/site.js"></script>
 </head>
-
 <body>
-  <div id="wrap-loader">
-    <span class="loader"></span>
-  </div>
-
-  <div id="wrap-menu" class="position-fixed right-0 m-4 z-3"
-    data-color-mode="{{ page.jekyll-theme-WuK.default.color-mode | default: 'auto' }}"
-    data-light-theme="{{ page.jekyll-theme-WuK.default.light-theme | default: 'light' }}"
-    data-dark-theme="{{ page.jekyll-theme-WuK.default.dark-theme | default: 'dark' }}">
-
-    <details class="details-reset details-overlay">
-
-      <summary class="btn" aria-haspopup="true">
-        Menu
-      </summary>
-
-      <div class="SelectMenu right-0">
-
-        <div class="SelectMenu-modal">
-
-          <div class="SelectMenu-list">
-
-            {% for node in page.jekyll-theme-WuK.default.menu.prepend %}
-            {{ node }}
-            {% endfor %}
-
-            {% for node in page.jekyll-theme-WuK.default.menu.nav %}
-            <a href="{{ node.href }}">
-              <button class="SelectMenu-item" role="menuitem">
-                {{ node.title }}
-              </button>
-            </a>
-            {% endfor %}
-
-            <div class="SelectMenu-item">
-              {% if page.jekyll-theme-WuK.default.menu.jekyll-toc.enable %}
-              {{ page.jekyll-theme-WuK.default.menu.jekyll-toc.prepend }}
-              {% include toc.html html=content ordered=true skipNoIDs=true sanitize=true id="wrap-toc" %}
-              {% endif %}
-            </div>
-
-            {% for node in page.jekyll-theme-WuK.default.menu.append %}
-            {{ node }}
-            {% endfor %}
-
-          </div>
-
-          <footer class="SelectMenu-footer">
-            {{ page.jekyll-theme-WuK.default.menu.footer }}
-          </footer>
-
-        </div>
-
-      </div>
-
-    </details>
-
-  </div>
-
-  <div id="wrap-content" data-color-mode="{{ page.jekyll-theme-WuK.default.color-mode | default: 'auto' }}"
-    data-light-theme="{{ page.jekyll-theme-WuK.default.light-theme | default: 'light' }}"
-    data-dark-theme="{{ page.jekyll-theme-WuK.default.dark-theme | default: 'dark' }}">
-
-    {% capture _content %}
-    {{ content }}
-    {% endcapture %}
-    {% if _content contains '<pre class="highlight">' %}
-    {% comment %}
-    Fixed kramdown code highlight rendering:
-    https://github.com/penibelst/jekyll-compress-html/issues/101
-    https://github.com/penibelst/jekyll-compress-html/issues/71#issuecomment-188
-    {% endcomment %}
-    {% assign _content = _content | replace: '<pre class="highlight"><code', '<code' %}
-    {% assign _content = _content | replace: '</code></pre>', '</code>' %}
-    {% endif %}
-    {{ _content }}
-  </div>
-  {{ page.jekyll-theme-WuK.default.append }}
+<header>
+  <a class="brand" href="/">Ke Xu<span>.</span></a>
+  <nav>
+    <a href="/archive/">文章</a>
+    <a href="/tags/">标签</a>
+    <a href="/about/">关于</a>
+    <a href="/archive/#search" aria-label="搜索文章"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></a>
+    <button id="theme" aria-label="切换明暗模式"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg></button>
+  </nav>
+</header>
+<main>{{ content }}</main>
+<footer>
+  © {{ site.time | date: '%Y' }} Ke Xu
+  <nav><a href="/comments/">留言</a><a href="https://github.com/Ke-Albert">GitHub ↗</a><a href="/feed.xml">RSS</a></nav>
+</footer>
+<details class="player" id="music" data-turbo-permanent>
+  <summary>♫　{{ site.track_title }}</summary>
+  <audio controls loop preload="metadata" aria-label="{{ site.track_title }}" src="{{ site.audio | escape }}"></audio>
+  {% if site.apple_music %}
+  <a href="{{ site.apple_music | escape }}" target="_blank" rel="noopener">我的 Apple Music 歌单 · {{ site.playlist_title | escape }} ↗</a>
+  {% endif %}
+</details>
 </body>
-
 </html>
