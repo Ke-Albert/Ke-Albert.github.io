@@ -132,3 +132,17 @@ iframe { max-width: 100%; border: none }
 .preview { display: grid; grid-template-columns: 1fr auto; gap: 18px; padding: 24px; border-radius: 22px }
 .preview strong { grid-column: 1/-1; font: 500 21px/1.55 var(--book); overflow-wrap: anywhere }
 .read { display: inline-block; margin-top: 12px; padding: 4px 22px; border-radius: 12px }
+
+.following, .following ul { display: flex; align-items: center; gap: 12px }
+.following { margin-top: 24px; font-size: 14px }
+.following h2 { margin: 0; font: inherit; color: var(--muted); white-space: nowrap }
+.following ul { margin: 0; padding: 0; list-style: none; flex-wrap: wrap; gap: 8px }
+.following a { display: grid; place-items: center; min-height: 44px; position: relative }
+.following img { border-radius: 50%; object-fit: cover; outline: 1px solid var(--rule) }
+.following a:is(:hover,:focus-visible) img { outline: 2px solid var(--rust); outline-offset: 2px }
+.following img + span {
+  position: absolute; top: calc(100% + 6px); z-index: 1; visibility: hidden;
+  padding: 3px 10px; border-radius: 6px; width: max-content; max-width: 160px;
+  background: var(--ink); color: var(--paper); overflow-wrap: anywhere; pointer-events: none;
+}
+.following a:is(:hover,:focus-visible) span { visibility: visible }

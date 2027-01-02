@@ -9,6 +9,23 @@ title: 首页
     <p>我喜欢把好奇的东西拆开来，自己再搭一遍。<br>从零写一个 GPT，也给一次系统调用计时。</p>
     <p>这里放着我的技术笔记、实验和生活随想。</p>
     <nav><a href="/about/">关于我 ↗</a><a href="/recent_work/">学习手记 ↗</a></nav>
+    {% if site.data.following.size > 0 %}
+    <section class="following" aria-labelledby="following-title">
+      <h2 id="following-title">正在关注</h2>
+      <ul>
+        {% for blog in site.data.following %}
+        <li>
+          <a href="{{ blog.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ blog.name | escape }}（新标签页打开）">
+            {% if blog.avatar and blog.avatar != blank %}
+            <img src="{{ blog.avatar | escape }}" width="40" height="40" alt="" onerror="this.remove()">
+            {% endif %}
+            <span>{{ blog.name | escape }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
   </div>
   <button class="record" aria-controls="music" aria-pressed="false">
     <img src="/assets/ke.webp" width="940" height="627" alt="戴着橙色耳机的白猫在拨弄黑胶唱片">
